@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Embed &amp; Components Studio</title>
+  <meta name="description" content="Zero-build visual Discord Embed, Buttons, and Select Menu builder with live Discord preview, API v10 validator, webhook sender, and 1-click code export for discord.py, discord.js, JSON, and cURL.">
+  <meta property="og:title" content="Discord Embed & Components Studio">
+  <meta property="og:description" content="Design Discord Rich Embeds & Interactive Components with real-time preview, webhook delivery, and multi-language code export.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235865F2'/%3E%3Cpath d='M9 11h14v2H9zm0 4h14v2H9zm0 4h9v2H9z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/discord-preview.css">
+  <script defer src="js/validators.js"></script>
+  <script defer src="js/markdown.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/exporters.js"></script>
+  <script defer src="js/webhook.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-mobile-view="editor">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect width="18" height="18" x="3" y="3" rx="3" />
+            <path d="M8 9h8M8 13h8M8 17h5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Discord Embed &amp; Components Studio</div>
+          <div class="brand-sub" id="brandSub">Zero-build Embed &amp; Components Builder • Discord API v10</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="btnTemplates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span id="btnTemplatesLabel">Templates</span>
+        </button>
+        <button type="button" class="btn" id="btnPresets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="btn-label-hide-sm" id="btnPresetsLabel">Presets &amp; JSON</span>
+        </button>
+        <button type="button" class="btn" id="btnShare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="btn-label-hide-sm" id="btnShareLabel">Share Link</span>
+        </button>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="en" class="active">EN</button>
+          <button type="button" data-lang-btn="vi">VI</button>
+        </div>
+        <button type="button" class="btn btn-danger" id="btnReset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="btn-label-hide-sm" id="btnResetLabel">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Workspace view switcher">
+      <button type="button" data-mobile-tab="editor" id="mobTabEditor" class="active">Editor</button>
+      <button type="button" data-mobile-tab="preview" id="mobTabPreview">Preview</button>
+      <button type="button" data-mobile-tab="code" id="mobTabCode">Code</button>
+    </nav>
+
+    <main class="workspace">
+      <section class="pane-editor" id="editorPane" aria-label="Embed and Components Editor"></section>
+
+      <aside class="pane-right">
+        <section class="preview-section" aria-label="Live Discord Preview">
+          <div class="pane-toolbar">
+            <div class="pane-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="previewTitleText">Live Discord Preview</span>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" role="group" aria-label="Discord theme">
+                <button type="button" data-dc-theme="dark" class="active">Dark</button>
+                <button type="button" data-dc-theme="onyx">Onyx</button>
+                <button type="button" data-dc-theme="light">Light</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Viewport width">
+                <button type="button" id="btnWidthDesktop" class="active">Desktop</button>
+                <button type="button" id="btnWidthMobile">Mobile</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="discord-viewport" id="discordViewport">
+            <div class="discord-canvas discord-theme-dark" id="discordCanvas"></div>
+          </div>
+
+          <div class="limit-meter">
+            <div class="limit-top">
+              <span id="limitLabel">Embed Characters • 1/10 Embeds</span>
+              <span class="mono" id="limitCount">0 / 6000</span>
+            </div>
+            <div class="limit-bar-track">
+              <div class="limit-bar-fill" id="limitBar"></div>
+            </div>
+            <div class="validation-list" id="validationList"></div>
+          </div>
+        </section>
+
+        <section class="code-section" aria-label="Code Export">
+          <div class="pane-toolbar">
+            <div class="pane-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span id="codeTitleText">Code Export</span>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" role="tablist" aria-label="Export language">
+                <button type="button" data-code-tab="json" class="active">JSON</button>
+                <button type="button" data-code-tab="py">discord.py</button>
+                <button type="button" data-code-tab="js">discord.js</button>
+                <button type="button" data-code-tab="curl">cURL</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="btnCopyCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="btnCopyLabel">Copy</span>
+              </button>
+              <button type="button" class="btn btn-sm" id="btnDownloadCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="btnDownloadLabel">Download</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <pre class="code-pre" id="codePre"></pre>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Templates Modal -->
+  <div class="modal-backdrop" id="templatesModal" role="dialog" aria-modal="true" aria-labelledby="templatesModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="templatesModalTitle">Starter Templates</h2>
+        <button type="button" class="btn btn-sm btn-ghost" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="template-grid" id="templatesGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Presets & Import Modal -->
+  <div class="modal-backdrop" id="presetsModal" role="dialog" aria-modal="true" aria-labelledby="presetsModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="presetsModalTitle">Saved Presets &amp; JSON Import</h2>
+        <button type="button" class="btn btn-sm btn-ghost" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <input type="text" class="input" id="presetNameInput" placeholder="Preset name...">
+          <button type="button" class="btn btn-primary" id="btnSavePreset">Save Preset</button>
+          <button type="button" class="btn" id="btnExportFile">Export .json File</button>
+        </div>
+
+        <div id="presetsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+        <div class="section-divider">
+          <span class="section-subtitle" id="importJsonLabel">Import Discord API JSON or Studio JSON</span>
+        </div>
+        <textarea id="importJsonInput" class="textarea mono" style="min-height:120px;" placeholder='Paste raw Discord JSON (e.g. {"content":"Hello","embeds":[...]})'></textarea>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-green" id="btnImportJson">Import JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+</body>
+</html>
